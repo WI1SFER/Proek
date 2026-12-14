@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Boulderlike</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #000; overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  #wrap {
+    display: flex; align-items: center; justify-content: center;
+    height: 100%; width: 100%;
+  }
+  canvas {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    touch-action: none;
+    display: block;
+  }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 6px;
+    text-align: center; color: #555; font: 12px monospace;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="320" height="200"></canvas></div>
+<div id="hint">стрелки / WASD — движение · space — пауза · R — рестарт · Esc — выход</div>
+{{{ SCRIPT }}}
+<script>
+  (function () {
+    function fit() {
+      var c = document.getElementById('game');
+      if (!c) return;
+      var s = Math.min(window.innerWidth / 320, window.innerHeight / 200);
+      s = Math.max(1, Math.floor(s));
+      c.style.width = (320 * s) + 'px';
+      c.style.height = (200 * s) + 'px';
+    }
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', fit);
+    setTimeout(fit, 100);
+  })();
+</script>
+</body>
+</html>

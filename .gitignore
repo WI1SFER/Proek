@@ -1,0 +1,36 @@
+# Собранные бинарники и артефакты сборки
+dist/
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# Объектные файлы и библиотеки
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.dll
+*.so
+*.pdb
+*.ilk
+*.map
+
+# Редакторы и ОС
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Временные файлы
+*.tmp
+*.log
